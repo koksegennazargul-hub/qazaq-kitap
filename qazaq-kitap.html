@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173c32">
+<meta name="description" content="QAZAQ.KITAP — қазақ авторларының кітаптарын іздеуге, таңдаулыларға сақтауға және пікір қалдыруға арналған онлайн каталог.">
+<title>QAZAQ KITAP — Қазақ кітап дүкені</title>
+<style>
+:root{--green:#173c32;--green2:#245846;--cream:#f7f4ec;--gold:#d7a84b;--ink:#202821;--muted:#758078;--line:#e8e4da}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:18px max(5vw,20px);display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-weight:800;letter-spacing:2px;font-size:22px}.logo span{color:var(--gold)}
+nav{display:flex;gap:24px;font-size:14px}nav a{color:#e5eee8;text-decoration:none}
+.cart{border:1px solid #6e8a7e;border-radius:30px;padding:9px 15px;font-size:13px}
+.hero{background:linear-gradient(110deg,#173c32 0%,#245846 65%,#426b52 100%);color:white;padding:68px max(7vw,22px) 72px;position:relative;overflow:hidden}
+.hero:after{content:"Қ";position:absolute;right:8%;top:-85px;font-family:Georgia,serif;font-size:360px;color:#ffffff0b}
+.kicker{color:#e6bd6d;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700}
+h1{font:clamp(38px,6vw,68px)/1.05 Georgia,serif;max-width:650px;margin:18px 0}
+.hero p{max-width:520px;color:#d5e1d8;line-height:1.7;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn{display:inline-block;text-decoration:none;padding:13px 20px;border-radius:8px;font-weight:700;font-size:14px}
+.btn.gold{background:var(--gold);color:#1e2a22}.btn.outline{border:1px solid #9db4a6;color:white}
+main{max-width:1180px;margin:auto;padding:48px 22px 70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
+h2{font:36px Georgia,serif;margin:0 0 8px}.sub{color:var(--muted);font-size:14px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+input,select{background:white;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;color:var(--ink)}
+input{flex:1;min-width:210px}select{min-width:165px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #1c342012}
+.cover{height:260px;background:#e8e1d2;display:flex;align-items:center;justify-content:center;padding:20px}
+.cover img{height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 12px #0002)}
+.details{padding:18px 19px 20px;display:flex;flex-direction:column;flex:1}
+.tag{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#9a7434;font-weight:800}
+h3{font:24px Georgia,serif;margin:9px 0 5px}.author{font-size:14px;color:#56645b;margin-bottom:16px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px}
+.meta small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.meta strong{font-size:13px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-size:20px;font-weight:800;color:var(--green)}
+.buy{background:var(--green);color:white;text-decoration:none;padding:10px 13px;border-radius:7px;font-size:12px;font-weight:700;white-space:nowrap}
+.note{background:#eee9dc;border-radius:10px;padding:16px 18px;margin-top:30px;color:#5c625b;font-size:12px;line-height:1.6}
+footer{background:#122e26;color:#d7e1d9;padding:32px max(5vw,20px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+footer a{color:#e6bd6d;text-decoration:none}
+.empty{grid-column:1/-1;text-align:center;padding:50px;color:var(--muted)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.cover{height:245px}.hero{padding-top:48px;padding-bottom:54px}h2{font-size:30px}.section-head{display:block}}
+
+.carousel-wrap{margin:0 0 34px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;overflow:hidden}
+.carousel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.carousel-title strong{font:22px Georgia,serif}
+.carousel-controls{display:flex;gap:8px}
+.carousel-controls button{border:1px solid var(--line);background:#f7f4ec;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer;color:var(--green)}
+.cover-track{display:flex;gap:14px;overflow:hidden;scroll-behavior:smooth}
+.cover-slide{flex:0 0 150px;text-align:center;color:var(--ink);font-size:12px;font-weight:700}
+.cover-slide img{width:150px;height:190px;object-fit:contain;background:#f2eee5;border-radius:8px;padding:8px}
+.cover-slide span{display:block;margin-top:8px}
+
+
+/* Қолданушы мүмкіндіктері */
+.user-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 24px}
+.action-btn{border:1px solid var(--line);background:#fff;color:var(--green);padding:10px 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.action-btn:hover{background:#edf3ee}
+.action-btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.action-btn.active{background:#fff0f0;color:#b43b45;border-color:#f0c6c8}
+.card-actions{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.fav-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;cursor:pointer;font-size:16px}
+.fav-btn.active{color:#c43c52;background:#fff0f2}
+.rating{color:#b88727;font-size:13px;letter-spacing:1px;margin:0 0 12px}
+.rating button{border:0;background:none;padding:0 1px;color:#c7c2b8;font-size:19px;cursor:pointer}
+.rating button.selected{color:#d7a84b}
+.modal-backdrop{position:fixed;inset:0;background:#0b211dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:14px;padding:22px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.modal h3{margin-top:0}
+.modal input,.modal textarea,.modal select{width:100%;margin:6px 0 12px}
+.modal textarea{min-height:90px;border:1px solid var(--line);border-radius:8px;padding:12px;font:inherit}
+.modal label{font-size:12px;font-weight:700;color:#58645c}
+.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:12px}
+.review-list{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:#56645b}
+.review-item{padding:9px 0;border-bottom:1px solid var(--line)}
+.review-item strong{color:var(--ink)}
+.user-book{border:1px dashed #9db4a6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173c32;color:white;padding:12px 18px;border-radius:9px;z-index:30;display:none;font-size:13px}
+@media(max-width:560px){.user-tools>*{flex:1}.modal{padding:18px}}
+
+/* Жаңартылған көрініс және мобильді ыңғайлылық */
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{line-height:1.5}
+header{box-shadow:0 5px 22px #071b1424;backdrop-filter:blur(12px)}
+.logo{white-space:nowrap}
+nav a{transition:color .2s}nav a:hover{color:var(--gold)}
+.cart{font:inherit;font-size:13px;font-weight:700;white-space:nowrap}
+.hero{isolation:isolate}
+.hero:before{content:"";position:absolute;inset:auto -8% -180px auto;width:440px;height:440px;border:1px solid #ffffff18;border-radius:50%;z-index:-1;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}
+.hero p{font-size:17px}
+main{padding-top:42px}
+.section-head{align-items:center}
+.tools input:focus,.tools select:focus,.modal input:focus,.modal textarea:focus{outline:3px solid #d7a84b55;border-color:var(--gold)}
+.card{box-shadow:0 4px 18px #1c342008}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px #1c342018}
+.cover{background:linear-gradient(145deg,#f4f0e7,#e8e1d2)}
+.cover img{transition:transform .3s}
+.card:hover .cover img{transform:scale(1.035)}
+.action-btn,.fav-btn,.buy,.btn{transition:transform .18s,background .18s,box-shadow .18s}
+.action-btn:active,.fav-btn:active,.buy:active,.btn:active{transform:scale(.97)}
+.action-btn.primary:hover,.buy:hover{background:#245846;box-shadow:0 5px 14px #173c3228}
+.carousel-wrap{box-shadow:0 5px 20px #1c342008}
+.cover-track{scrollbar-width:thin;scrollbar-color:#c8bda7 transparent}
+.cover-slide img{transition:transform .2s}
+.cover-slide:hover img{transform:translateY(-4px)}
+.modal{box-shadow:0 24px 80px #061a1455}
+.toast{box-shadow:0 8px 28px #061a1440;max-width:calc(100vw - 32px);text-align:center}
+.empty{background:#fff;border:1px dashed var(--line);border-radius:12px}
+.site-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+.stat strong{display:block;font:26px Georgia,serif;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+.storage-hint{font-size:12px;color:var(--muted);margin:-12px 0 20px}
+@media(max-width:650px){header{padding:13px 16px}.logo{font-size:18px}.hero{padding:48px 22px 55px}.site-stats{gap:8px}.stat{padding:12px 10px}.stat strong{font-size:21px}.stat span{font-size:11px}.cover-slide{flex-basis:125px}.cover-slide img{width:125px;height:165px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+
+.genre-pill{display:inline-flex;background:#edf3ee;color:#245846;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:700;margin:0 0 8px}
+.admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.admin-row button{flex-shrink:0}
+#genreFilter{min-width:190px}
+@media(max-width:560px){#genreFilter{width:100%}.admin-row{align-items:flex-start}}
+\n</style>
+</head>
+<body>
+<header>
+  <div class="logo">QAZAQ<span>.</span>KITAP</div>
+  <nav><a href="#catalog">Каталог</a><a href="#about">Біз туралы</a><a href="#sources">Дереккөздер</a></nav>
+  <button class="cart" id="cartOpen" style="background:transparent;color:white;cursor:pointer">🛒 Себет <span id="cartCount">0</span></button>
+</header>
+<section class="hero">
+  <div class="kicker">Ұлттық әдебиет • Бір шаңырақ астында</div>
+  <h1>Қазақ кітабына<br>бір қадам жақын.</h1>
+  <p>Қазақ қаламгерлерінің танымал шығармаларын бір жерден тауып, авторы, шыққан жылы және бағасымен танысыңыз.</p>
+  <div class="hero-actions"><a class="btn gold" href="#catalog">Кітаптарды көру</a><a class="btn outline" href="#about">Жоба туралы</a></div>
+</section>
+<main id="catalog">
+  <div class="section-head"><div><h2>Кітаптар каталогы</h2><div class="sub">Қазақ авторларының таңдаулы шығармалары</div></div><div class="sub" id="count">10 кітап</div></div>
+
+  <div class="site-stats" aria-label="Сайт мүмкіндіктері">
+    <div class="stat"><strong id="statBooks">10</strong><span>Каталогтағы кітап</span></div>
+    <div class="stat"><strong id="statFavs">0</strong><span>Таңдаулы кітап</span></div>
+    <div class="stat"><strong>24/7</strong><span>Кітаптар каталогы</span></div>
+  </div>
+  <div class="storage-hint">Ескерту: таңдаулылар, себет, пікірлер мен қосқан кітаптарыңыз осы браузерде сақталады. Басқа құрылғыларға ортақ емес.</div>
+
+  <div class="carousel-wrap" aria-label="Жылжымалы кітап мұқабалары">
+    <div class="carousel-title"><strong>Таңдаулы кітаптар</strong><div class="carousel-controls">
+      <button type="button" id="prevCover" aria-label="Алдыңғы кітап">‹</button>
+      <button type="button" id="nextCover" aria-label="Келесі кітап">›</button>
+    </div></div>
+    <div class="cover-track" id="coverTrack">
+      <div class="cover-slide"><img src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/2/5/momyshly_bauyrjan_shan_ya.jpg" alt="Ұшқан ұя"><span>Ұшқан ұя</span></div>
+      <div class="cover-slide"><img src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/2/0/sopabaev_b_meni_atym_oja_jmsa_maba.jpg" alt="Менің атым Қожа"><span>Менің атым Қожа</span></div>
+      <div class="cover-slide"><img src="https://s.f.kz/prod/3853/3852162_1000.jpg" alt="Махаббат, қызық мол жылдар"><span>Махаббат, қызық мол жылдар</span></div>
+      <div class="cover-slide"><img src="https://resources.cdn-kaspi.kz/img/m/p/pb1/p45/49776655.jpeg?format=gallery-large" alt="Бір атаның балалары"><span>Бір атаның балалары</span></div>
+      <div class="cover-slide"><img src="https://storage.yandexcloud.kz/bilimmedia-kitap-static-prod/book/2da9e1e62b50a086fb59dc6c779e47be.jpg" alt="Қазақ солдаты"><span>Қазақ солдаты</span></div>
+      <div class="cover-slide"><img src="https://resources.cdn-kaspi.kz/img/m/p/h61/h3f/63870405804062.jpg?format=gallery-large" alt="Жабайы алма"><span>Жабайы алма</span></div>
+      <div class="cover-slide"><img src="https://simg.marwin.kz/media/catalog/product/cache/41deb699a7fea062a8915debbbb0442c/2/5/abay_nanbaev_abajdy_ara_szder.jpg" alt="Абайдың қара сөздері"><span>Абайдың қара сөздері</span></div>
+    </div>
+  </div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Кітап немесе автор атын іздеу..." aria-label="Кітап іздеу">
+    <select id="sort" aria-label="Сұрыптау"><option value="default">Әдепкі рет</option><option value="low">Бағасы: арзаны</option><option value="high">Бағасы: қымбаты</option></select>
+    <select id="genreFilter" aria-label="Жанр бойынша сүзу"><option value="all">Барлық жанр</option><option>Роман</option><option>Повесть</option><option>Поэзия</option><option>Балалар әдебиеті</option><option>Тарихи әдебиет</option><option>Әңгіме</option><option>Драма</option><option>Эссе және таным</option></select>
+  </div>
+  <div class="user-tools">
+    <button class="action-btn" id="showAll">📚 Барлық кітап</button>
+    <button class="action-btn" id="showFav">❤️ Ұнағандар <span id="favCount">0</span></button>
+    <button class="action-btn" id="showCart">🛒 Себет</button>
+    <button class="action-btn primary" id="addBookOpen">＋ Кітап қосу</button>
+    <button class="action-btn" id="adminOpen">⚙ Әкімшілік панель</button>
+  </div>
+  <div class="grid" id="books">
+    <article class="card" data-title="абай жолы мұхтар әуезов" data-price="8400">
+      <div class="cover"><img src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/a/u/auezov_m_abay_zholy_4_kitap_zh_1463295_20.png" alt="Абай жолы кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Роман-эпопея • Классика</div><h3>Абай жолы</h3><div class="author">Мұхтар Әуезов</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1942–1956</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">8 400 ₸</div><a class="buy" href="https://audio.kitapal.kz/book/abay-dgoly-kitapal-classics" target="_blank" rel="noopener">Сатып алу ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="көшпенділер илияс есенберлин" data-price="3467">
+      <div class="cover"><img src="https://resources.cdn-kaspi.kz/shop/medias/sys_master/images/images/hf1/h8d/10383985147934/esenberlin-i-k-spendiler-26019256-1-Container.jpg" alt="Көшпенділер кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Тарихи трилогия</div><h3>Көшпенділер</h3><div class="author">Ілияс Есенберлин</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1969–1973</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">3 467 ₸</div><a class="buy" href="https://www.flip.kz/kk/catalog?subsection=620" target="_blank" rel="noopener">Дүкенге өту ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="қан мен тер әбдіжәміл нұрпейісов" data-price="0">
+      <div class="cover"><img src="https://simg.marwin.kz/media/catalog/product/6/e/nrpeys_n_an_men_ter.jpg" alt="Қан мен тер кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Роман-трилогия</div><h3>Қан мен тер</h3><div class="author">Әбдіжәміл Нұрпейісов</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1961–1970</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">Бағасын қарау</div><a class="buy" href="https://www.marwin.kz/calssics-in-kazakh-language/n-rpejs-n-an-men-ter.html" target="_blank" rel="noopener">Дүкенге өту ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+
+    <article class="card" data-title="менің атым қожа бердібек соқпақбаев" data-price="2500">
+      <div class="cover"><img src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/2/0/sopabaev_b_meni_atym_oja_jmsa_maba.jpg" alt="Менің атым Қожа кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Балалар әдебиеті • Повесть</div><h3>Менің атым Қожа</h3><div class="author">Бердібек Соқпақбаев</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1957</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">2 500 ₸</div><a class="buy" href="https://kitapal.kz/book/meninh-atym-qodga" target="_blank" rel="noopener">Сатып алу ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="ұшқан ұя бауыржан момышұлы" data-price="2370">
+      <div class="cover"><img src="https://simg.marwin.kz/media/catalog/product/cache/8d1771fdd19ec2393e47701ba45e606d/2/5/momyshly_bauyrjan_shan_ya.jpg" alt="Ұшқан ұя кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Мемуарлық повесть</div><h3>Ұшқан ұя</h3><div class="author">Бауыржан Момышұлы</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1975</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">2 370 ₸</div><a class="buy" href="https://kitapstan.kz/catalog/p/ebook/338" target="_blank" rel="noopener">Дүкенге өту ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="махаббат қызық мол жылдар әзілхан нұршайықов" data-price="3350">
+      <div class="cover"><img src="https://s.f.kz/prod/3853/3852162_1000.jpg" alt="Махаббат қызық мол жылдар кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Роман • Көркем әдебиет</div><h3>Махаббат, қызық мол жылдар</h3><div class="author">Әзілхан Нұршайықов</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1970</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">3 350 ₸</div><a class="buy" href="https://kitapal.kz/book/makhabbat-qyzyq-mol-dgyldar-atamura" target="_blank" rel="noopener">Сатып алу ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="бір атаның балалары мұхтар мағауин" data-price="0">
+      <div class="cover"><img src="https://resources.cdn-kaspi.kz/img/m/p/pb1/p45/49776655.jpeg?format=gallery-large" alt="Бір атаның балалары кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Повесть • Көркем әдебиет</div><h3>Бір атаның балалары</h3><div class="author">Мұхтар Мағауин</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1964</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">Бағасын қарау</div><a class="buy" href="https://kitapal.kz/book/bir-atanynh-balalary-qasym-baspasy" target="_blank" rel="noopener">Дүкенге өту ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="қазақ солдаты ғабит мүсірепов" data-price="0">
+      <div class="cover"><img src="https://storage.yandexcloud.kz/bilimmedia-kitap-static-prod/book/2da9e1e62b50a086fb59dc6c779e47be.jpg" alt="Қазақ солдаты кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Роман • Соғыс тақырыбы</div><h3>Қазақ солдаты</h3><div class="author">Ғабит Мүсірепов</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1949</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">Бағасын қарау</div><a class="buy" href="https://kitap.kz/books/qazaq-soldaty" target="_blank" rel="noopener">Оқу / қарау ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="жабайы алма сайын мұратбеков" data-price="0">
+      <div class="cover"><img src="https://resources.cdn-kaspi.kz/img/m/p/h61/h3f/63870405804062.jpg?format=gallery-large" alt="Жабайы алма кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Повесть • Көркем әдебиет</div><h3>Жабайы алма</h3><div class="author">Сайын Мұратбеков</div>
+      <div class="meta"><div><small>Алғашқы шыққан жылы</small><strong>1972</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">Бағасын қарау</div><a class="buy" href="https://www.flip.kz/catalog?prod=5202788" target="_blank" rel="noopener">Дүкенге өту ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+    <article class="card" data-title="абайдың қара сөздері абай құнанбайұлы" data-price="1210">
+      <div class="cover"><img src="https://simg.marwin.kz/media/catalog/product/cache/41deb699a7fea062a8915debbbb0442c/2/5/abay_nanbaev_abajdy_ara_szder.jpg" alt="Абайдың қара сөздері кітабының мұқабасы"></div>
+      <div class="details"><div class="tag">Философиялық проза</div><h3>Абайдың қара сөздері</h3><div class="author">Абай Құнанбайұлы</div>
+      <div class="meta"><div><small>Алғашқы жариялануы</small><strong>1918</strong></div><div><small>Басылымы</small><strong>Қазақша</strong></div></div>
+      <div class="rating" aria-label="Кітапты бағалау">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div>
+      <div class="price-row"><div class="price">1 210 ₸</div><a class="buy" href="https://kitapal.kz/book/qara-sozder-ibraqim" target="_blank" rel="noopener">Сатып алу ↗</a></div><div class="card-actions"><button class="fav-btn" type="button" data-fav aria-label="Ұнағандарға қосу">♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>
+    </article>
+  </div>
+  <div class="note">Ескерту: бағалар дүкендердегі көрсетілген сәттегі бағаларға негізделген және өзгеруі мүмкін. «Алғашқы шыққан жылы» шығарманың алғашқы жарияланған кезеңін көрсетеді; сатылымдағы басылымның жылы одан өзгеше болуы мүмкін. Мұқаба суреттері кітап сататын дүкендер мен кітапхана беттерінен алынған.</div>
+</main>
+<section id="about" style="max-width:1180px;margin:0 auto;padding:0 22px 48px">
+  <h2>Біздің мақсат</h2><p style="max-width:700px;color:#68736b;line-height:1.8">QAZAQ.KITAP — қазақ әдебиетін оқырманға жақындатуға арналған шағын онлайн каталог. Мұнда классикалық шығармалар туралы негізгі мәліметтер мен кітап сататын дүкендерге сілтемелер жинақталған.</p>
+</section>
+
+<div class="modal-backdrop" id="bookModal"><div class="modal">
+  <h3>Жаңа кітап қосу</h3>
+  <form id="bookForm">
+    <label>Кітап атауы</label><input name="title" required maxlength="70" placeholder="Мысалы: Ақбілек">
+    <label>Автор</label><input name="author" required maxlength="60" placeholder="Автордың аты-жөні">
+    <label>Бағасы (₸)</label><input name="price" type="number" min="0" required placeholder="3500">
+    <label>Шыққан жылы</label><input name="year" type="number" min="1500" max="2100" required placeholder="2020">
+    <label>Жанры</label><select name="genre"><option>Роман</option><option>Повесть</option><option>Поэзия</option><option>Балалар әдебиеті</option><option>Тарихи әдебиет</option><option>Әңгіме</option><option>Драма</option><option>Эссе және таным</option></select>
+    <label>Мұқаба суретінің сілтемесі (міндетті емес)</label><input name="image" type="url" placeholder="https://...">
+    <label>Кітап туралы қысқаша мәлімет</label><textarea name="description" maxlength="300" placeholder="Кітаптың мазмұны..."></textarea>
+    <div class="modal-actions"><button type="button" class="action-btn" data-close>Болдырмау</button><button class="action-btn primary" type="submit">Кітапты жариялау</button></div>
+  </form>
+</div></div>
+<div class="modal-backdrop" id="reviewModal"><div class="modal">
+  <h3 id="reviewHeading">Пікір қалдыру</h3>
+  <form id="reviewForm"><label>Атыңыз</label><input name="name" maxlength="40" required placeholder="Есіміңіз">
+  <label>Пікіріңіз</label><textarea name="comment" maxlength="500" required placeholder="Кітап туралы ойыңыз..."></textarea>
+  <div class="modal-actions"><button type="button" class="action-btn" data-close>Болдырмау</button><button class="action-btn primary" type="submit">Жариялау</button></div></form>
+  <div class="review-list" id="reviewList"></div>
+</div></div>
+<div class="modal-backdrop" id="cartModal"><div class="modal">
+  <h3>🛒 Сатып алу себеті</h3><div id="cartItems"></div>
+  <p><strong>Жалпы сомасы: <span id="cartTotal">0 ₸</span></strong></p>
+  <div class="modal-actions"><button type="button" class="action-btn" data-close>Жабу</button><button type="button" class="action-btn primary" id="checkout">Тапсырысты рәсімдеу</button></div>
+  <p class="sub">Бұл демо-нұсқада төлем қабылданбайды. Тапсырысты рәсімдеу батырмасы себет құрамын көрсетеді.</p>
+</div></div>
+
+<div class="modal-backdrop" id="adminModal"><div class="modal" style="width:min(760px,100%)">
+  <h3>⚙ Әкімшілік панель</h3>
+  <p class="sub">Каталогты осы браузерде басқару. Бұл Firebase-пен қорғалмаған жергілікті басқару панелі.</p>
+  <div class="site-stats">
+    <div class="stat"><strong id="adminBookCount">0</strong><span>Кітап</span></div>
+    <div class="stat"><strong id="adminCustomCount">0</strong><span>Қолданушы қосқан</span></div>
+    <div class="stat"><strong id="adminReviewCount">0</strong><span>Пікір</span></div>
+  </div>
+  <div class="modal-actions" style="justify-content:flex-start;flex-wrap:wrap">
+    <button class="action-btn primary" type="button" id="adminAddBook">＋ Кітап қосу</button>
+    <button class="action-btn" type="button" id="exportCatalog">Каталогты JSON сақтау</button>
+    <button class="action-btn" type="button" id="exportReviews">Пікірлерді JSON сақтау</button>
+  </div>
+  <h4>Қолданушы қосқан кітаптар</h4>
+  <div id="adminBookList" class="review-list"></div>
+  <div class="modal-actions"><button type="button" class="action-btn" data-close>Жабу</button></div>
+</div></div>
+\n<div class="toast" id="toast"></div>
+
+<footer id="sources"><div><strong>QAZAQ.KITAP</strong><br>Қазақ әдебиетін бірге оқиық.</div><div>Ақпарат көздері: <a href="https://kitap-palatasy.gov.kz/bibliography" target="_blank" rel="noopener">Кітап палатасы</a> · <a href="https://shop.atamura.kz/" target="_blank" rel="noopener">Атамұра</a> · <a href="https://www.flip.kz/" target="_blank" rel="noopener">Flip.kz</a></div></footer>
+<script>
+const search=document.getElementById('search'), sort=document.getElementById('sort'), grid=document.getElementById('books'), count=document.getElementById('count');
+let currentFilter='all', activeReviewCard=null, selectedGenre='all';
+const STORE='qazaqKitap_v2';
+function readStore(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch(e){return {}}}
+const saved=readStore();
+const favs=new Set(Array.isArray(saved.favs)?saved.favs:[]);
+const cart=new Map(Array.isArray(saved.cart)?saved.cart:[]);
+const ratings=new Map(Array.isArray(saved.ratings)?saved.ratings:[]);
+const reviews=new Map(Array.isArray(saved.reviews)?saved.reviews:[]);
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({favs:[...favs],cart:[...cart],ratings:[...ratings],reviews:[...reviews],userBooks:saved.userBooks||[]}))}catch(e){toast('Браузер сақтау мүмкіндігін бермеді.')}}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function cardTitle(card){return card.querySelector('h3')?.textContent||'Кітап'}
+function update(){
+ const q=search.value.toLocaleLowerCase('kk');
+ const cards=[...grid.querySelectorAll('.card')];
+ cards.forEach(c=>{
+   const title=(c.dataset.title||'').toLocaleLowerCase('kk');
+   const showSearch=title.includes(q);
+   const showFilter=currentFilter==='all'||(currentFilter==='fav'&&favs.has(c.dataset.title))||(currentFilter==='cart'&&cart.has(c.dataset.title));
+   const showGenre=selectedGenre==='all'||(c.dataset.genre||'').toLocaleLowerCase('kk')===selectedGenre.toLocaleLowerCase('kk');
+   c.hidden=!(showSearch&&showFilter&&showGenre);
+ });
+ const visible=cards.filter(c=>!c.hidden);
+ if(sort.value!=='default') visible.sort((a,b)=>sort.value==='low'?(+a.dataset.price||Infinity)-(+b.dataset.price||Infinity):(+b.dataset.price)-(+a.dataset.price));
+ visible.forEach(c=>grid.appendChild(c));
+ count.textContent=visible.length+' кітап';
+ let empty=grid.querySelector('.empty');
+ if(!visible.length){if(!empty){empty=document.createElement('div');empty.className='empty';empty.textContent='Бұл бөлімде әзірге кітап жоқ.';grid.appendChild(empty)}}else if(empty)empty.remove();
+ document.getElementById('favCount').textContent=favs.size;
+ document.getElementById('cartCount').textContent=[...cart.values()].reduce((a,b)=>a+b,0);
+ document.getElementById('statBooks').textContent=cards.length;
+ document.getElementById('statFavs').textContent=favs.size;
+}
+search.addEventListener('input',update);sort.addEventListener('change',update);
+document.getElementById('genreFilter').addEventListener('change',e=>{selectedGenre=e.target.value;currentFilter='all';update()});
+document.getElementById('showAll').onclick=()=>{currentFilter='all';update()};
+document.getElementById('showFav').onclick=()=>{currentFilter='fav';update()};
+document.getElementById('showCart').onclick=()=>openCart();
+document.getElementById('cartOpen').onclick=()=>openCart();
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModals(){document.querySelectorAll('.modal-backdrop').forEach(m=>m.classList.remove('open'))}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModals);
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+document.getElementById('addBookOpen').onclick=()=>openModal('bookModal');
+grid.addEventListener('click',e=>{
+ const c=e.target.closest('.card');if(!c)return;
+ const key=c.dataset.title;
+ if(e.target.closest('[data-fav]')){
+   if(favs.has(key)){favs.delete(key);e.target.closest('[data-fav]').classList.remove('active');e.target.closest('[data-fav]').textContent='♡'}
+   else{favs.add(key);e.target.closest('[data-fav]').classList.add('active');e.target.closest('[data-fav]').textContent='♥'}
+   persist();update();
+ }
+ if(e.target.closest('[data-cart]')){cart.set(key,(cart.get(key)||0)+1);persist();update();toast('Кітап себетке қосылды') ;}
+ if(e.target.closest('[data-review]')){activeReviewCard=c;document.getElementById('reviewHeading').textContent=cardTitle(c)+' — пікірлер';renderReviews();openModal('reviewModal')}
+ if(e.target.matches('[data-rate]')){
+   const val=Number(e.target.dataset.rate);ratings.set(key,val);
+   c.querySelectorAll('[data-rate]').forEach(b=>{b.textContent=Number(b.dataset.rate)<=val?'★':'☆';b.classList.toggle('selected',Number(b.dataset.rate)<=val)});
+   persist();toast('Бағаңыз сақталды: '+val+'/5');
+ }
+});
+function renderReviews(){
+ const arr=reviews.get(activeReviewCard?.dataset.title)||[];
+ document.getElementById('reviewList').innerHTML=arr.length?arr.map(r=>'<div class="review-item"><strong>'+escapeHtml(r.name)+'</strong><p>'+escapeHtml(r.comment)+'</p></div>').join(''):'Әзірге пікір жоқ. Бірінші пікірді сіз қалдырыңыз!';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('reviewForm').onsubmit=e=>{
+ e.preventDefault();const f=e.target;if(!activeReviewCard)return;
+ const key=activeReviewCard.dataset.title, arr=reviews.get(key)||[];
+ arr.push({name:f.name.value.trim(),comment:f.comment.value.trim()});reviews.set(key,arr);persist();f.reset();renderReviews();toast('Пікір қосылды');
+};
+document.getElementById('bookForm').onsubmit=e=>{
+ e.preventDefault();const f=e.target, d=new FormData(f);
+ const title=String(d.get('title')).trim(),author=String(d.get('author')).trim(),price=Math.max(0,Number(d.get('price'))||0),year=String(d.get('year')),genre=String(d.get('genre')||'Роман'),img=String(d.get('image')||'').trim(),desc=String(d.get('description')||'').trim();
+ const safeTitle=escapeHtml(title),safeAuthor=escapeHtml(author),safeImg=/^https?:\/\//i.test(img)?img:'';
+ const article=document.createElement('article');article.className='card user-book';article.dataset.title=(title+' '+author).toLocaleLowerCase('kk');article.dataset.price=String(price);article.dataset.genre=genre;article.dataset.custom='1';
+ article.innerHTML='<div class="cover">'+(safeImg?'<img src="'+escapeHtml(safeImg)+'" alt="'+safeTitle+' мұқабасы" onerror="this.remove()">':'<div style="font:30px Georgia;color:#426b52;text-align:center">QAZAQ<br>KITAP</div>')+'</div><div class="details"><div class="tag">Оқырман ұсынған кітап</div><h3>'+safeTitle+'</h3><div class="author">'+safeAuthor+'</div><div class="meta"><div><small>Шыққан жылы</small><strong>'+escapeHtml(year)+'</strong></div><div><small>Мәлімет</small><strong>Пайдаланушы қосқан</strong></div></div><p class="sub">'+escapeHtml(desc)+'</p><div class="rating">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div><div class="price-row"><div class="price">'+price.toLocaleString('kk-KZ')+' ₸</div></div><div class="card-actions"><button class="fav-btn" type="button" data-fav>♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>';
+ grid.prepend(article);const userBooks=saved.userBooks||(saved.userBooks=[]);userBooks.push({title,author,price,year,genre,img,desc});persist();f.reset();closeModals();currentFilter='all';search.value='';update();toast('Кітабыңыз осы бетке қосылды!');
+};
+function openCart(){
+ const target=document.getElementById('cartItems');target.innerHTML='';
+ let total=0,has=false;
+ for(const [key,qty] of cart){
+   const c=[...grid.querySelectorAll('.card')].find(x=>x.dataset.title===key);if(!c)continue;
+   has=true;const price=Number(c.dataset.price)||0;total+=price*qty;
+   const row=document.createElement('div');row.className='review-item';row.innerHTML='<strong>'+escapeHtml(cardTitle(c))+'</strong> — '+qty+' дана · '+(price? (price*qty).toLocaleString('kk-KZ')+' ₸':'бағасы нақтыланады')+' <button class="action-btn" data-remove="'+escapeHtml(key)+'">Алып тастау</button>';target.appendChild(row);
+ }
+ if(!has)target.textContent='Себетіңіз әзірге бос.';
+ document.getElementById('cartTotal').textContent=total.toLocaleString('kk-KZ')+' ₸'+([...cart.keys()].some(k=>{const c=[...grid.querySelectorAll('.card')].find(x=>x.dataset.title===k);return c&&Number(c.dataset.price)===0})?' + бағасы нақтыланатын кітаптар':'');
+ target.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{cart.delete(b.dataset.remove);persist();update();openCart()});
+ openModal('cartModal');
+}
+document.getElementById('checkout').onclick=()=>{toast(cart.size?'Бұл демо-сайтта онлайн төлем қосылмаған.':'Себет бос.');};
+const track=document.getElementById('coverTrack'),step=164;
+document.getElementById('prevCover').addEventListener('click',()=>track.scrollBy({left:-step,behavior:'smooth'}));
+document.getElementById('nextCover').addEventListener('click',()=>track.scrollBy({left:step,behavior:'smooth'}));
+let carouselTimer=setInterval(()=>{if(track.scrollLeft+track.clientWidth>=track.scrollWidth-5)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:step,behavior:'smooth'})},2600);
+track.addEventListener('mouseenter',()=>clearInterval(carouselTimer));
+track.addEventListener('mouseleave',()=>{clearInterval(carouselTimer);carouselTimer=setInterval(()=>{if(track.scrollLeft+track.clientWidth>=track.scrollWidth-5)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:step,behavior:'smooth'})},2600)});
+// Бұрын осы браузерде қосылған кітаптарды қайта шығару
+(saved.userBooks||[]).forEach(b=>{
+ const article=document.createElement('article');article.className='card user-book';article.dataset.title=(b.title+' '+b.author).toLocaleLowerCase('kk');article.dataset.price=String(b.price||0);article.dataset.genre=b.genre||'Роман';article.dataset.custom='1';
+ const safeTitle=escapeHtml(b.title),safeAuthor=escapeHtml(b.author),safeImg=/^https?:\/\//i.test(b.img||'')?b.img:'';
+ article.innerHTML='<div class="cover">'+(safeImg?'<img src="'+escapeHtml(safeImg)+'" alt="'+safeTitle+' мұқабасы" onerror="this.remove()">':'<div style="font:30px Georgia;color:#426b52;text-align:center">QAZAQ<br>KITAP</div>')+'</div><div class="details"><div class="tag">Оқырман ұсынған кітап</div><h3>'+safeTitle+'</h3><div class="author">'+safeAuthor+'</div><div class="meta"><div><small>Шыққан жылы</small><strong>'+escapeHtml(b.year||'—')+'</strong></div><div><small>Мәлімет</small><strong>Пайдаланушы қосқан</strong></div></div><p class="sub">'+escapeHtml(b.desc||'')+'</p><div class="rating">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div><div class="price-row"><div class="price">'+Number(b.price||0).toLocaleString('kk-KZ')+' ₸</div></div><div class="card-actions"><button class="fav-btn" type="button" data-fav>♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div></div>';
+ grid.appendChild(article);
+});
+// Сақталған бағаларды және таңдаулыларды экранда көрсету
+[...grid.querySelectorAll('.card')].forEach(c=>{
+ const key=c.dataset.title, rating=ratings.get(key)||0;
+ c.querySelectorAll('[data-rate]').forEach(b=>{const n=Number(b.dataset.rate);b.textContent=n<=rating?'★':'☆';b.classList.toggle('selected',n<=rating)});
+ const fav=c.querySelector('[data-fav]');if(fav&&favs.has(key)){fav.classList.add('active');fav.textContent='♥'}
+});
+
+const initialGenres = {"Абай жолы": "Роман", "Көшпенділер": "Тарихи әдебиет", "Қан мен тер": "Роман", "Менің атым Қожа": "Балалар әдебиеті", "Ұшқан ұя": "Повесть", "Махаббат, қызық мол жылдар": "Роман", "Бір атаның балалары": "Повесть", "Қазақ солдаты": "Роман", "Жабайы алма": "Повесть", "Абайдың қара сөздері": "Эссе және таным"};
+[...grid.querySelectorAll('.card')].forEach(c=>{const t=c.querySelector('h3')?.textContent;if(initialGenres[t])c.dataset.genre=initialGenres[t];});
+const extraBooks = [{"title": "Ақбілек", "author": "Жүсіпбек Аймауытов", "genre": "Роман", "year": "1927"}, {"title": "Ботагөз", "author": "Сәбит Мұқанов", "genre": "Роман", "year": "1938"}, {"title": "Ұлпан", "author": "Ғабит Мүсірепов", "genre": "Роман", "year": "1974"}, {"title": "Қилы заман", "author": "Мұхтар Әуезов", "genre": "Тарихи әдебиет", "year": "1928"}, {"title": "Қараш-қараш оқиғасы", "author": "Мұхтар Әуезов", "genre": "Повесть", "year": "1927"}, {"title": "Көксерек", "author": "Мұхтар Әуезов", "genre": "Әңгіме", "year": "1929"}, {"title": "Қорғансыздың күні", "author": "Мұхтар Әуезов", "genre": "Әңгіме", "year": "1921"}, {"title": "Шұғаның белгісі", "author": "Бейімбет Майлин", "genre": "Повесть", "year": "1915"}, {"title": "Раушан — коммунист", "author": "Бейімбет Майлин", "genre": "Повесть", "year": "1920"}, {"title": "Тар жол, тайғақ кешу", "author": "Сәкен Сейфуллин", "genre": "Тарихи әдебиет", "year": "1927"}, {"title": "Бақытсыз Жамал", "author": "Міржақып Дулатұлы", "genre": "Роман", "year": "1910"}, {"title": "Оян, қазақ!", "author": "Міржақып Дулатұлы", "genre": "Поэзия", "year": "1909"}, {"title": "Маса", "author": "Ахмет Байтұрсынұлы", "genre": "Поэзия", "year": "1911"}, {"title": "Қырық мысал", "author": "Ахмет Байтұрсынұлы", "genre": "Поэзия", "year": "1909"}, {"title": "Үш анық", "author": "Шәкәрім Құдайбердіұлы", "genre": "Эссе және таным", "year": "1931"}, {"title": "Қалқаман-Мамыр", "author": "Шәкәрім Құдайбердіұлы", "genre": "Поэзия", "year": "1888"}, {"title": "Еңлік-Кебек", "author": "Шәкәрім Құдайбердіұлы", "genre": "Поэзия", "year": "1891"}, {"title": "Ақиқат пен аңыз", "author": "Әзілхан Нұршайықов", "genre": "Роман", "year": "1976"}, {"title": "Дауылдан кейін", "author": "Әбдіжәміл Нұрпейісов", "genre": "Роман", "year": "1961"}, {"title": "Соңғы парыз", "author": "Әбдіжәміл Нұрпейісов", "genre": "Роман", "year": "1999"}, {"title": "Оянған өлке", "author": "Ғабиден Мұстафин", "genre": "Роман", "year": "1953"}, {"title": "Шығанақ", "author": "Ғабиден Мұстафин", "genre": "Роман", "year": "1945"}, {"title": "Миллионер", "author": "Ғабиден Мұстафин", "genre": "Повесть", "year": "1948"}, {"title": "Құс жолы", "author": "Сайын Мұратбеков", "genre": "Әңгіме", "year": "1967"}, {"title": "Жусан иісі", "author": "Сайын Мұратбеков", "genre": "Әңгіме", "year": "1976"}, {"title": "Атау-кере", "author": "Оралхан Бөкей", "genre": "Повесть", "year": "1985"}, {"title": "Қар қызы", "author": "Оралхан Бөкей", "genre": "Повесть", "year": "1984"}, {"title": "Сайтан көпір", "author": "Оралхан Бөкей", "genre": "Повесть", "year": "1984"}, {"title": "Өз отыңды өшірме", "author": "Әбіш Кекілбайұлы", "genre": "Роман", "year": "1981"}, {"title": "Аңыздың ақыры", "author": "Әбіш Кекілбайұлы", "genre": "Роман", "year": "1971"}, {"title": "Үркер", "author": "Әбіш Кекілбайұлы", "genre": "Тарихи әдебиет", "year": "1981"}, {"title": "Елең-алаң", "author": "Әбіш Кекілбайұлы", "genre": "Тарихи әдебиет", "year": "1984"}, {"title": "Күй", "author": "Әбіш Кекілбайұлы", "genre": "Повесть", "year": "1967"}, {"title": "Шыңырау", "author": "Әбіш Кекілбайұлы", "genre": "Повесть", "year": "1968"}, {"title": "Қанатты жылдар", "author": "Мұзафар Әлімбаев", "genre": "Поэзия", "year": "1961"}, {"title": "Менің Қазақстаным", "author": "Жұбан Молдағалиев", "genre": "Поэзия", "year": "1960"}, {"title": "Дариға-жүрек", "author": "Мұқағали Мақатаев", "genre": "Поэзия", "year": "1974"}, {"title": "Аққулар ұйықтағанда", "author": "Мұқағали Мақатаев", "genre": "Поэзия", "year": "1974"}, {"title": "Өмірдастан", "author": "Қасым Аманжолов", "genre": "Поэзия", "year": "1950"}, {"title": "Дала, сенің ұлыңмын", "author": "Жұбан Молдағалиев", "genre": "Поэзия", "year": "1968"}, {"title": "Күндерімнің куәсі", "author": "Фариза Оңғарсынова", "genre": "Поэзия", "year": "1975"}, {"title": "Ана туралы жыр", "author": "Ғафу Қайырбеков", "genre": "Поэзия", "year": "1960"}, {"title": "Бала Шоқан", "author": "Сапарғали Бегалин", "genre": "Балалар әдебиеті", "year": "1953"}, {"title": "Сәтжан", "author": "Сапарғали Бегалин", "genre": "Балалар әдебиеті", "year": "1947"}, {"title": "Балалық шаққа саяхат", "author": "Бердібек Соқпақбаев", "genre": "Балалар әдебиеті", "year": "1960"}, {"title": "Аяжан", "author": "Бердібек Соқпақбаев", "genre": "Балалар әдебиеті", "year": "1965"}, {"title": "Қазақ ертегілері", "author": "Халық ауыз әдебиеті", "genre": "Балалар әдебиеті", "year": "—"}, {"title": "Алтын сақа", "author": "Халық ауыз әдебиеті", "genre": "Балалар әдебиеті", "year": "—"}, {"title": "Қозы Көрпеш — Баян сұлу", "author": "Халық ауыз әдебиеті", "genre": "Поэзия", "year": "—"}, {"title": "Қыз Жібек", "author": "Халық ауыз әдебиеті", "genre": "Поэзия", "year": "—"}];
+function makeBookCard(b){
+ const article=document.createElement('article'); article.className='card extra-book';
+ article.dataset.title=(b.title+' '+b.author).toLocaleLowerCase('kk'); article.dataset.price='0'; article.dataset.genre=b.genre;
+ const cover=document.createElement('div'); cover.className='cover';
+ cover.innerHTML='<div style="width:155px;min-height:205px;background:linear-gradient(145deg,#173c32,#426b52);color:#f4e5bf;box-shadow:0 12px 20px #0002;border-radius:5px;padding:18px 13px;display:flex;flex-direction:column;justify-content:space-between;text-align:center"><small style="letter-spacing:2px">QAZAQ KITAP</small><strong style="font:20px Georgia;line-height:1.25">'+escapeHtml(b.title)+'</strong><small>'+escapeHtml(b.author)+'</small></div>';
+ const details=document.createElement('div'); details.className='details';
+ details.innerHTML='<div class="tag">Қазақ әдебиеті</div><span class="genre-pill">'+escapeHtml(b.genre)+'</span><h3>'+escapeHtml(b.title)+'</h3><div class="author">'+escapeHtml(b.author)+'</div><div class="meta"><div><small>Жарияланған жылы</small><strong>'+escapeHtml(b.year)+'</strong></div><div><small>Тілі</small><strong>Қазақша</strong></div></div><div class="rating">Бағалау: <button type="button" data-rate="1">☆</button><button type="button" data-rate="2">☆</button><button type="button" data-rate="3">☆</button><button type="button" data-rate="4">☆</button><button type="button" data-rate="5">☆</button></div><div class="price-row"><div class="price" style="font-size:14px">Бағасын нақтылау</div><span class="sub">Каталог</span></div><div class="card-actions"><button class="fav-btn" type="button" data-fav>♡</button><button class="action-btn" type="button" data-cart>Себетке қосу</button><button class="action-btn" type="button" data-review>Пікір жазу</button></div>';
+ article.append(cover,details); return article;
+}
+extraBooks.forEach(b=>grid.appendChild(makeBookCard(b)));
+function refreshAdmin(){
+ const cards=[...grid.querySelectorAll('.card')];
+ document.getElementById('adminBookCount').textContent=cards.length;
+ document.getElementById('adminCustomCount').textContent=cards.filter(c=>c.dataset.custom==='1').length;
+ document.getElementById('adminReviewCount').textContent=[...reviews.values()].reduce((n,a)=>n+a.length,0);
+ const list=document.getElementById('adminBookList'); list.innerHTML='';
+ const custom=cards.filter(c=>c.dataset.custom==='1');
+ if(!custom.length){list.textContent='Әзірге қолданушы қосқан кітап жоқ.';return;}
+ custom.forEach(c=>{
+  const row=document.createElement('div');row.className='admin-row';
+  const label=document.createElement('span');label.textContent=cardTitle(c)+' — '+(c.querySelector('.author')?.textContent||'');
+  const del=document.createElement('button');del.className='action-btn';del.textContent='Жою';
+  del.onclick=()=>{const key=c.dataset.title;c.remove();saved.userBooks=(saved.userBooks||[]).filter(b=>(b.title+' '+b.author).toLocaleLowerCase('kk')!==key);favs.delete(key);cart.delete(key);ratings.delete(key);reviews.delete(key);persist();refreshAdmin();update();toast('Кітап каталогтан жойылды');};
+  row.append(label,del);list.appendChild(row);
+ });
+}
+document.getElementById('adminOpen').onclick=()=>{refreshAdmin();openModal('adminModal')};
+document.getElementById('adminAddBook').onclick=()=>{closeModals();openModal('bookModal')};
+function downloadJson(filename,obj){
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+document.getElementById('exportCatalog').onclick=()=>downloadJson('qazaq-kitap-catalog.json',[...grid.querySelectorAll('.card')].map(c=>({title:cardTitle(c),author:c.querySelector('.author')?.textContent||'',genre:c.dataset.genre||'',price:Number(c.dataset.price)||0})));
+document.getElementById('exportReviews').onclick=()=>downloadJson('qazaq-kitap-pikirler.json',[...reviews.entries()]);
+
+update();
+</script>
+</body></html>
